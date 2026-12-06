@@ -1,0 +1,43 @@
+# Motorsport Calendar Dashboard: main configuration.
+# Copy to config.local.yaml (gitignored) and point MSC_CONFIG at it for private overrides.
+
+# Presentation timezone. Everything is stored in UTC; this is only used by the API/frontend.
+timezone: Europe/Rome
+
+# Where raw API snapshots and the SQLite database live (gitignored).
+data_dir: data
+
+# Ingestion won't re-fetch a source that was fetched successfully less than this long ago,
+# unless forced. Keeps us polite towards volunteer-run APIs.
+refresh:
+  min_interval_minutes: 360
+
+http:
+  # Fill in the placeholders: API maintainers like to be able to reach you.
+  user_agent: "motorsport-calendar-dashboard/0.1 (+https://github.com/YOUR_GITHUB_USER/motorsport-calendar-dashboard; contact: YOUR_EMAIL)"
+  timeout_seconds: 20
+  max_retries: 3
+  backoff_base_seconds: 1.0
+  # Minimum gap between two requests to the same host (Jolpica allows 4 req/s burst).
+  min_request_interval_seconds: 0.5
+
+# One entry per series. `connector` names a class registered in motorsport_calendar.connectors;
+# `options` is validated by that connector's own Options model.
+series:
+  f1:
+    enabled: true
+    display_name: Formula 1
+    color: "#e10600"
+    connector: f1_jolpica
+    options:
+      base_url: https://api.jolpi.ca/ergast/f1
+
+  motogp:
+    enabled: true
+    display_name: MotoGP
+    color: "#7c3aed"
+    connector: motogp_pulselive   # implemented in M2
+    options:
+      base_url: https://api.motogp.pulselive.com/motogp/v1
+      categories: [MGP]           # add MT2 / MT3 for Moto2 / Moto3
+      include_tests: false

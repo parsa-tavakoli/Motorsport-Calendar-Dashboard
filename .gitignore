@@ -1,0 +1,29 @@
+# --- Data: never commit raw API responses or the database ---------------
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# --- Tooling caches -------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Local overrides / editors -------------------------------------------
+config.local.yaml
+.env
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
