@@ -210,3 +210,12 @@ Details of each API, including real response shapes and quirks, are in
 
 This is an unofficial personal project and is not affiliated with Formula 1, the FIA,
 MotoGP or Dorna. Raw API data and the database are never committed to this repository.
+
+---
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+This covers the code only, not the data. Formula 1 data from Jolpica, including the recorded
+test fixtures, remains under CC BY-NC-SA 4.0, and MotoGP data belongs to its owners.
